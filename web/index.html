@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MachinaIQ • Machine forecasting</title>
+    <link rel="stylesheet" href="/ui/style.css" />
+    <script defer src="/ui/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap line">
+        <div class="logo">
+          <svg
+            viewBox="0 0 36 36"
+            width="33"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.4"
+            stroke-linejoin="round"
+          >
+            <path d="M3 26V9l8 8 7-12 7 12 8-8v17L18 32Z" />
+            <path d="M11 23h4l3-6 3 6h4" /></svg
+          >Machina<b>IQ</b>
+        </div>
+        <nav>
+          <button class="active" data-tab="overview">Overview</button
+          ><button data-tab="validation">Model results</button
+          ><button data-tab="work">Work orders</button>
+        </nav>
+        <button class="mint" id="add">＋ Add machine</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="line title">
+        <div>
+          <small>Equipment monitoring</small>
+          <h1>
+            <select id="machines" aria-label="Select machine">
+              <option>Loading machine…</option>
+            </select>
+          </h1>
+        </div>
+        <div class="line actions">
+          <button id="export">↓ Scores CSV</button
+          ><button id="print">Print report</button
+          ><button class="dark" id="new">＋ Work order</button>
+        </div>
+      </div>
+      <div id="error" role="alert" hidden></div>
+      <div id="wait" role="status">
+        Training models and scoring held-out readings…
+      </div>
+      <div id="results" hidden>
+        <div id="replay" class="panel line">
+          <strong id="mode">Historical replay</strong
+          ><button id="prev" aria-label="Previous hour">‹</button
+          ><b id="when"></b><button id="next" aria-label="Next hour">›</button
+          ><input type="range" id="scrub" aria-label="Replay time" /><button
+            id="event"
+          >
+            Replay 48h alert</button
+          ><button id="latest">Latest</button>
+        </div>
+        <section id="overview">
+          <div class="grid">
+            <article class="panel forecast">
+              <div class="line">
+                <h2 id="forecastLabel">Failure forecast</h2>
+                <span class="badge" id="badge"></span>
+              </div>
+              <div class="line baseline">
+                <div>
+                  <span class="number" id="score"></span>
+                  <span class="quiet"> / 100</span>
+                </div>
+                <div id="scoretext"></div>
+              </div>
+              <div id="horizons"></div>
+              <div id="plot" class="chart"></div>
+              <div class="line caption">
+                <span id="key"></span><span id="gaps"></span>
+              </div>
+            </article>
+            <article class="panel factors">
+              <div class="line">
+                <h2>Forecast drivers</h2>
+                <span class="dot">ƒx</span>
+              </div>
+              <p>Top signals pushing the model score up or down.</p>
+              <div id="drivers"></div>
+              <div class="anomaly" id="anomaly"></div>
+            </article>
+          </div>
+          <div class="panel note" id="notice"></div>
+          <article class="panel">
+            <div class="line">
+              <h2>Sensor history</h2>
+              <div class="line controls">
+                <select id="sensor" aria-label="Sensor"></select
+                ><select id="span" aria-label="History length">
+                  <option value="24">24 hours</option>
+                  <option selected value="72">3 days</option>
+                  <option value="168">7 days</option>
+                  <option value="720">30 days</option>
+                </select>
+              </div>
+            </div>
+            <div id="signal" class="chart"></div>
+            <div id="readings"></div>
+          </article>
+        </section>
+        <section id="validation" hidden>
+          <article class="panel">
+            <div class="line">
+              <h2>Chronological evaluation</h2>
+              <select id="valH" aria-label="Evaluation horizon"></select>
+            </div>
+            <div id="splits"></div>
+            <div id="metricTable"></div>
+            <p id="details"></p>
+            <div id="alarms"></div>
+          </article>
+          <article class="panel">
+            <h2>Reading the results</h2>
+            <p>
+              Every model uses the current completed hour, three-hour averages,
+              one-hour changes and six-hour variation. Training stops before
+              calibration. Each horizon drops the last hours of a split if the
+              future label crosses its boundary. Missing or offline hours
+              invalidate affected feature windows.
+            </p>
+            <p>
+              Scores are independent model outputs scaled to 0–100. They are
+              uncalibrated, can decrease across horizons and must not be
+              interpreted as percentages. The overview uses logistic regression.
+              The forest is a comparison. Signed contributions show changes in
+              log odds relative to the training mean, without proving causation.
+            </p>
+            <p>
+              The warning line is the 98th percentile of validation scores.
+              Event alerts require two consecutive high hourly scores and a
+              12-hour cooldown. Eligible events have their complete pre-event
+              horizon inside the test period and at least one evaluable hour of
+              follow-up for the last possible alert. A hit means an alert was
+              raised before a recorded onset within the selected horizon. Hourly
+              metrics use individual threshold crossings. AP means average
+              precision. A dash means insufficient evidence.
+            </p>
+            <p>
+              Isolation Forest measures unusual behaviour separately. Without
+              enough event history the app shows only anomaly scores. Review
+              data quality and technician feedback before acting on any output.
+            </p>
+          </article>
+        </section>
+        <section id="work" hidden>
+          <article class="panel">
+            <div class="line">
+              <h2>Inspection log</h2>
+              <span class="badge" id="count"></span>
+            </div>
+            <div id="tickets"></div>
+          </article>
+          <article class="panel">
+            <h2>Maintenance cost comparison</h2>
+            <p>
+              Enter your own figures. This scenario assumes one failure is
+              completely avoided and planned work adds no downtime.
+            </p>
+            <div id="costs">
+              <label
+                >Emergency repair (₹)<input
+                  id="repair"
+                  type="number"
+                  min="0"
+                  value="85000" /></label
+              ><label
+                >Planned service (₹)<input
+                  id="service"
+                  type="number"
+                  min="0"
+                  value="12000" /></label
+              ><label
+                >Lost output per hour (₹)<input
+                  id="hourly"
+                  type="number"
+                  min="0"
+                  value="5000" /></label
+              ><label
+                >Hours lost<input id="hours" type="number" min="0" value="8"
+              /></label>
+            </div>
+            <div id="saving"></div>
+          </article>
+        </section>
+        <footer>
+          <span id="credit"></span><a id="raw">Download readings ↓</a>
+        </footer>
+      </div>
+    </main>
+    <dialog id="upload">
+      <form id="importForm">
+        <div class="line">
+          <h2>Add a machine</h2>
+          <button type="button" class="cancel">✕</button>
+        </div>
+        <p>
+          Train a new model from a UTF-8 CSV for one machine. Supply at least
+          240 hourly rows and up to 16 numeric sensors. Use a 1 in
+          <code>failure</code> at each new failure and
+          <code>offline</code> during downtime. Leave both columns out for
+          anomaly detection only.
+        </p>
+        <a href="/api/assets/1/readings.csv">Download real example CSV ↓</a>
+        <label
+          >Machine name<input
+            name="name"
+            required
+            maxlength="48"
+            placeholder="Workshop compressor 02" /></label
+        ><label
+          >Hourly readings<input type="file" name="file" accept=".csv" required
+        /></label>
+        <p class="err"></p>
+        <button class="dark" type="submit">Import and train</button>
+      </form>
+    </dialog>
+    <dialog id="create">
+      <form id="orderForm">
+        <div class="line">
+          <h2>New work order</h2>
+          <button type="button" class="cancel">✕</button>
+        </div>
+        <p id="context"></p>
+        <label
+          >Inspection request<textarea
+            id="note"
+            required
+            maxlength="400"
+            rows="5"
+            placeholder="Describe the inspection for a technician…"
+          ></textarea>
+        </label>
+        <p class="err"></p>
+        <button class="dark" type="submit">Create work order</button>
+      </form>
+    </dialog>
+    <div id="tip" hidden></div>
+  </body>
+</html>

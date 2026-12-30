@@ -1,0 +1,352 @@
+{
+  "train_end_exclusive": "2020-06-02 00:00:00",
+  "test_start": "2020-06-23 00:00:00",
+  "models": [
+    "logistic",
+    "forest"
+  ],
+  "metrics": {
+    "1": [
+      {
+        "hours": 1128,
+        "positive": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ap": 0.0010351966873706005,
+        "auc": 0.1437444543034605,
+        "mcc": -0.0012554049726380872,
+        "threshold": 0.9183455187960867,
+        "alarms": 0,
+        "false": 0,
+        "alert_log": [],
+        "caught": 0,
+        "events": 1,
+        "lead": null
+      },
+      {
+        "hours": 1128,
+        "positive": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ap": 0.0008865248226950354,
+        "auc": 0.3877551020408163,
+        "mcc": 0.0,
+        "threshold": 0.4504616249871605,
+        "alarms": 0,
+        "false": 0,
+        "alert_log": [],
+        "caught": 0,
+        "events": 1,
+        "lead": null
+      }
+    ],
+    "6": [
+      {
+        "hours": 1128,
+        "positive": 6,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ap": 0.0033719852002252987,
+        "auc": 0.09239453357100415,
+        "mcc": -0.0037762745602468056,
+        "threshold": 0.9882671975102274,
+        "alarms": 1,
+        "false": 1,
+        "alert_log": [
+          {
+            "at": 4124,
+            "hit": false,
+            "time": "2020-07-21 21:00"
+          }
+        ],
+        "caught": 0,
+        "events": 1,
+        "lead": null
+      },
+      {
+        "hours": 1128,
+        "positive": 6,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ap": 0.0046738204472909035,
+        "auc": 0.19592988710635773,
+        "mcc": 0.0,
+        "threshold": 0.7730384168097804,
+        "alarms": 0,
+        "false": 0,
+        "alert_log": [],
+        "caught": 0,
+        "events": 1,
+        "lead": null
+      }
+    ],
+    "12": [
+      {
+        "hours": 1124,
+        "positive": 11,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ap": 0.00861156652926162,
+        "auc": 0.42277219635710206,
+        "mcc": -0.00841708390850982,
+        "threshold": 0.9955371084716502,
+        "alarms": 1,
+        "false": 1,
+        "alert_log": [
+          {
+            "at": 4120,
+            "hit": false,
+            "time": "2020-07-21 17:00"
+          }
+        ],
+        "caught": 0,
+        "events": 1,
+        "lead": null
+      },
+      {
+        "hours": 1124,
+        "positive": 11,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ap": 0.00784412671004245,
+        "auc": 0.12982929020664868,
+        "mcc": -0.018596261564462625,
+        "threshold": 0.5877692358547847,
+        "alarms": 5,
+        "false": 5,
+        "alert_log": [
+          {
+            "at": 3514,
+            "hit": false,
+            "time": "2020-06-26 11:00"
+          },
+          {
+            "at": 3659,
+            "hit": false,
+            "time": "2020-07-02 12:00"
+          },
+          {
+            "at": 3682,
+            "hit": false,
+            "time": "2020-07-03 11:00"
+          },
+          {
+            "at": 3743,
+            "hit": false,
+            "time": "2020-07-06 00:00"
+          },
+          {
+            "at": 4741,
+            "hit": false,
+            "time": "2020-08-16 14:00"
+          }
+        ],
+        "caught": 0,
+        "events": 1,
+        "lead": null
+      }
+    ],
+    "24": [
+      {
+        "hours": 1115,
+        "positive": 11,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ap": 0.015643531514761076,
+        "auc": 0.6431982872200264,
+        "mcc": -0.009004414882771861,
+        "threshold": 0.9902606989831522,
+        "alarms": 1,
+        "false": 1,
+        "alert_log": [
+          {
+            "at": 4120,
+            "hit": false,
+            "time": "2020-07-21 17:00"
+          }
+        ],
+        "caught": 0,
+        "events": 1,
+        "lead": null
+      },
+      {
+        "hours": 1115,
+        "positive": 11,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ap": 0.007796391501351876,
+        "auc": 0.09733201581027669,
+        "mcc": -0.01974861258046438,
+        "threshold": 0.5513792656790425,
+        "alarms": 5,
+        "false": 5,
+        "alert_log": [
+          {
+            "at": 3522,
+            "hit": false,
+            "time": "2020-06-26 19:00"
+          },
+          {
+            "at": 3682,
+            "hit": false,
+            "time": "2020-07-03 11:00"
+          },
+          {
+            "at": 4194,
+            "hit": false,
+            "time": "2020-07-24 19:00"
+          },
+          {
+            "at": 4403,
+            "hit": false,
+            "time": "2020-08-02 12:00"
+          },
+          {
+            "at": 4714,
+            "hit": false,
+            "time": "2020-08-15 11:00"
+          }
+        ],
+        "caught": 0,
+        "events": 1,
+        "lead": null
+      }
+    ],
+    "48": [
+      {
+        "hours": 1101,
+        "positive": 22,
+        "precision": 0.15384615384615385,
+        "recall": 0.09090909090909091,
+        "f1": 0.11428571428571428,
+        "ap": 0.11376874992723167,
+        "auc": 0.7164883309461624,
+        "mcc": 0.10456523507906587,
+        "threshold": 0.8848718083476392,
+        "alarms": 2,
+        "false": 1,
+        "alert_log": [
+          {
+            "at": 3939,
+            "hit": true,
+            "time": "2020-07-14 04:00"
+          },
+          {
+            "at": 4119,
+            "hit": false,
+            "time": "2020-07-21 16:00"
+          }
+        ],
+        "caught": 1,
+        "events": 1,
+        "lead": 35.0
+      },
+      {
+        "hours": 1101,
+        "positive": 22,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ap": 0.012649015285759162,
+        "auc": 0.22480832420591457,
+        "mcc": -0.017881767244886052,
+        "threshold": 0.8359901298075602,
+        "alarms": 2,
+        "false": 2,
+        "alert_log": [
+          {
+            "at": 3901,
+            "hit": false,
+            "time": "2020-07-12 14:00"
+          },
+          {
+            "at": 3993,
+            "hit": false,
+            "time": "2020-07-16 10:00"
+          }
+        ],
+        "caught": 0,
+        "events": 1,
+        "lead": null
+      }
+    ],
+    "168": [
+      {
+        "hours": 1021,
+        "positive": 83,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ap": 0.09493058961268733,
+        "auc": 0.5475376987694915,
+        "mcc": -0.07945946434222537,
+        "threshold": 0.7609951531468342,
+        "alarms": 6,
+        "false": 6,
+        "alert_log": [
+          {
+            "at": 3432,
+            "hit": false,
+            "time": "2020-06-23 01:00"
+          },
+          {
+            "at": 3444,
+            "hit": false,
+            "time": "2020-06-23 13:00"
+          },
+          {
+            "at": 3456,
+            "hit": false,
+            "time": "2020-06-24 01:00"
+          },
+          {
+            "at": 3468,
+            "hit": false,
+            "time": "2020-06-24 13:00"
+          },
+          {
+            "at": 3480,
+            "hit": false,
+            "time": "2020-06-25 01:00"
+          },
+          {
+            "at": 4119,
+            "hit": false,
+            "time": "2020-07-21 16:00"
+          }
+        ],
+        "caught": 0,
+        "events": 1,
+        "lead": null
+      },
+      {
+        "hours": 1021,
+        "positive": 83,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "ap": 0.321778532204476,
+        "auc": 0.802065404475043,
+        "mcc": 0.0,
+        "threshold": 0.8652984438323293,
+        "alarms": 0,
+        "false": 0,
+        "alert_log": [],
+        "caught": 0,
+        "events": 1,
+        "lead": null
+      }
+    ]
+  },
+  "anomaly_threshold": 0.6334666111972528,
+  "training_events": 2,
+  "total_events": 4
+}

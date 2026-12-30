@@ -1,0 +1,12 @@
+services:
+  machina:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      MACHINA_PASSWORD: "${MACHINA_PASSWORD:-}"
+    volumes:
+      - records:/data
+    restart: unless-stopped
+volumes:
+  records:
